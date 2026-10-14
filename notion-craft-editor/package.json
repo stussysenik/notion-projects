@@ -1,0 +1,26 @@
+{
+  "name": "notion-craft-editor",
+  "version": "1.0.0",
+  "description": "Notion-style block editor \u2014 take-home ready: heading/text/bulleted/toggle/nested blocks, drag-drop reorder, undo/redo reducer, virtualization. React + TypeScript.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/lib/*.test.ts",
+    "sync:brand": "../brand/sync.sh"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "typescript": "7.0.2",
+    "vite": "8.3.4"
+  }
+}

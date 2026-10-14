@@ -1,0 +1,18 @@
+{
+  "name": "notion-ai-workspace",
+  "version": "1.0.0",
+  "description": "AI product engineering demo: hybrid lexical + vector retrieval, citation-required orchestration, guardrails, latency metrics, and an eval harness. Node + TypeScript.",
+  "type": "module",
+  "scripts": {
+    "dev": "node --disable-warning=ExperimentalWarning src/server.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test src/*.test.ts",
+    "eval": "node --disable-warning=ExperimentalWarning evals/run.ts && node --disable-warning=ExperimentalWarning evals/page.ts",
+    "demo": "node --disable-warning=ExperimentalWarning src/demo.ts",
+    "typecheck": "tsc --noEmit",
+    "sync:brand": "../brand/sync.sh"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "typescript": "7.0.2"
+  }
+}

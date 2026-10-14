@@ -1,0 +1,16 @@
+[
+  { "id": "b-values-1", "text": "Our values: Customer in every room. Own the outcome. Why not today. Direct and kind." },
+  { "id": "b-values-2", "text": "Craft matters: light like paper, delightful like Japanese wooden toys, keep the Golden Path." },
+  { "id": "b-stack-1", "text": "Tech stack: React, TypeScript, Node.js, Postgres, Elasticsearch. AI uses LLMs, embeddings, retrieval, orchestration." },
+  { "id": "b-stack-2", "text": "Data pipeline: Postgres CDC via Debezium to Kafka, Spark to S3 data lake, Snowflake analytics, Elasticsearch lexical search, turbopuffer vector database, Ray on Anyscale for embeddings." },
+  { "id": "b-pioneer-1", "text": "Inspired by Ada Lovelace, Douglas Engelbart augmenting human intellect, and Alan Kay making toolmaking ubiquitous." },
+  { "id": "b-work-1", "text": "Hybrid in San Francisco, in office Monday Tuesday Thursday. Best collaboration sneaks up on you." },
+  { "id": "b-work-2", "text": "Early Career engineers prototype and ship AI-powered improvements, own productionization with monitoring and guardrails, contribute evals." },
+  { "id": "b-perf-1", "text": "Large pages slow from re-renders, large DOM trees, fetch waterfalls. Fix with memo, virtualization, pagination." },
+  { "id": "b-search-1", "text": "Lexical reindexer uses Elasticsearch snapshots and _reindex with external versioning for catchup without live-write contention." },
+  { "id": "b-ai-1", "text": "Vector search migrated pod clusters to serverless turbopuffer, DynamoDB span-hash cache, Ray for unified preprocessing and inference cutting costs 90 percent." },
+  { "id": "b-society-1", "text": "We care about technology and society informing each other and our responsibility as technologists." },
+  { "id": "b-ai-2", "text": "Every Notino uses AI as a real collaborator to think better, not a novelty — tinkering with Cursor and Claude Code daily." },
+  { "id": "b-contact-1", "text": "Escalation path for search incidents: page the on-call at ops@example.com, then post in the index channel." },
+  { "id": "b-road-1", "text": "Roadmap: be undeterred by trivial things, have conviction in world view, stay nimble for important changes." }
+]

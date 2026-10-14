@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bench. — answers from your workspace</title>
+    <meta
+      name="description"
+      content="Retrieval, citation and guardrail demo. 24 eval cases, 100% pass rate, sub-millisecond retrieval."
+    />
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="showcase">
+      <div class="hero__mark">
+        <a class="wordmark" href="/">bench.</a>
+        <nav class="showcase__nav">
+          <a href="/" aria-current="page">Showcase</a>
+          <a href="/app">App</a>
+          <a href="/evals">Evals</a>
+        </nav>
+      </div>
+
+      <section class="hero">
+        <h1 class="hero__title">Proof over promise.</h1>
+        <p class="hero__lead">
+          A retrieval service that cites its sources and admits when it does not know. Every quality claim below comes
+          from an eval run you can reproduce.
+        </p>
+        <div class="actions">
+          <a class="button" href="/app">Ask the workspace</a>
+          <a class="button button--quiet" href="/evals">Read the eval report</a>
+        </div>
+      </section>
+
+      <div class="ledger">
+        <div class="ledger__item"><span class="ledger__value">24</span><span class="ledger__label">eval cases</span></div>
+        <div class="ledger__item"><span class="ledger__value">100%</span><span class="ledger__label">pass rate</span></div>
+        <div class="ledger__item"><span class="ledger__value">100%</span><span class="ledger__label">citation precision</span></div>
+        <div class="ledger__item"><span class="ledger__value">0.5ms</span><span class="ledger__label">median ask</span></div>
+      </div>
+
+      <section class="section">
+        <p class="section__eyebrow">What it does</p>
+        <h2 class="section__title">Retrieve, gate, cite.</h2>
+        <p class="section__lead">
+          A question becomes an answer through four steps. Every step can refuse: the service would rather return nothing
+          than return something unsupported.
+        </p>
+        <ol class="steps">
+          <li>
+            <strong>Hybrid retrieval</strong> — half normalised term frequency, half cosine similarity. Exact identifiers
+            and paraphrases both surface.
+          </li>
+          <li>
+            <strong>Guardrails</strong> — PII is redacted from context before anything can reach a model; disallowed
+            requests never reach retrieval at all.
+          </li>
+          <li>
+            <strong>Grounding gate</strong> — an answer ships only if the top hit clears the score threshold and shares a
+            meaningful term with the question.
+          </li>
+          <li>
+            <strong>Honest fallback</strong> — otherwise it says it does not have the answer and flags for human review.
+          </li>
+        </ol>
+      </section>
+
+      <section class="section">
+        <p class="section__eyebrow">How it is built</p>
+        <h2 class="section__title">Four decisions, each with a reason.</h2>
+        <table class="records">
+          <thead>
+            <tr>
+              <th>Decision</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hybrid ranking</td>
+              <td>Term frequency finds <code>Elasticsearch</code>; cosine finds "the search engine". Neither wins alone.</td>
+            </tr>
+            <tr>
+              <td>Span-hash embedding cache</td>
+              <td>Repeated chunk text is embedded once, so repeat queries cost nothing extra.</td>
+            </tr>
+            <tr>
+              <td>Citation required</td>
+              <td>Every claim carries a block id. An uncited sentence is a bug, not a style preference.</td>
+            </tr>
+            <tr>
+              <td>Eval gate at 75%</td>
+              <td>The eval runner exits non-zero below threshold, so quality regressions fail the command.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <p class="section__eyebrow">Honest limits</p>
+        <h2 class="section__title">What this is not.</h2>
+        <ul class="claims">
+          <li>
+            No model call. Embeddings are a deterministic hash function, and the "answer" is the retrieved passage —
+            there is no generation step.
+          </li>
+          <li>
+            Thirteen blocks. The corpus is small enough to read by hand; it demonstrates ranking, not scale.
+          </li>
+          <li>
+            No permissions. Every block is visible to every query. Production resolves access at index time and filters
+            per document.
+          </li>
+          <li>
+            In-memory only. <code>schema.sql</code> describes the Postgres and pgvector shape; nothing connects to it.
+          </li>
+        </ul>
+      </section>
+
+      <footer class="app-footer">
+        <a class="wordmark" href="/">bench.</a>
+        <pre class="command">npm install
+npm test          # 11 pass
+npm run typecheck # 0 errors
+npm run eval      # 24 cases, 100%</pre>
+      </footer>
+    </main>
+  </body>
+</html>

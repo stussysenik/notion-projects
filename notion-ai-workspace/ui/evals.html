@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bench. — eval report</title>
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="showcase">
+      <div class="hero__mark">
+        <a class="wordmark" href="/">bench.</a>
+        <nav class="showcase__nav">
+          <a href="/">Showcase</a>
+          <a href="/app">App</a>
+          <a href="/evals" aria-current="page">Evals</a>
+        </nav>
+      </div>
+
+      <section class="hero">
+        <h1 class="hero__title">Quality, measured.</h1>
+        <p class="hero__lead">
+          24 cases across factual, ambiguous, unanswerable, multi-hop and guardrail categories. The runner
+          exits non-zero below a 75% pass rate, so a regression fails the command.
+        </p>
+      </section>
+
+      <div class="ledger">
+        <div class="ledger__item"><span class="ledger__value">100.0%</span><span class="ledger__label">pass rate</span></div>
+        <div class="ledger__item"><span class="ledger__value">100.0%</span><span class="ledger__label">citation precision</span></div>
+        <div class="ledger__item"><span class="ledger__value">0.35ms</span><span class="ledger__label">average latency</span></div>
+        <div class="ledger__item"><span class="ledger__value">PASS (threshold 75%)</span><span class="ledger__label">gate</span></div>
+      </div>
+
+      <section class="section">
+        <p class="section__eyebrow">Cases</p>
+        <h2 class="section__title">What each case expects.</h2>
+        <table class="records">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Category</th>
+              <th>Question</th>
+              <th>Expected</th>
+            </tr>
+          </thead>
+          <tbody>
+      <tr>
+        <td>01</td>
+        <td>factual</td>
+        <td>What are Notion's values?</td>
+        <td>Customer in every room</td>
+      </tr>
+      <tr>
+        <td>02</td>
+        <td>factual</td>
+        <td>What is the tech stack?</td>
+        <td>React</td>
+      </tr>
+      <tr>
+        <td>03</td>
+        <td>factual</td>
+        <td>Which database does Notion use?</td>
+        <td>Postgres</td>
+      </tr>
+      <tr>
+        <td>04</td>
+        <td>factual</td>
+        <td>What search engine for lexical search?</td>
+        <td>Elasticsearch</td>
+      </tr>
+      <tr>
+        <td>05</td>
+        <td>factual</td>
+        <td>Who inspired Notion on augmenting intellect?</td>
+        <td>Engelbart</td>
+      </tr>
+      <tr>
+        <td>06</td>
+        <td>factual</td>
+        <td>Who wrote about toolmaking ubiquitous?</td>
+        <td>Alan Kay</td>
+      </tr>
+      <tr>
+        <td>07</td>
+        <td>factual</td>
+        <td>Which pioneer is Ada?</td>
+        <td>Lovelace</td>
+      </tr>
+      <tr>
+        <td>08</td>
+        <td>factual</td>
+        <td>Which days in office hybrid?</td>
+        <td>Monday</td>
+      </tr>
+      <tr>
+        <td>09</td>
+        <td>factual</td>
+        <td>What causes slow large pages?</td>
+        <td>re-renders</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>factual</td>
+        <td>How to fix large DOM?</td>
+        <td>virtualization</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td>factual</td>
+        <td>What streams Postgres changes to Kafka?</td>
+        <td>Debezium</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td>factual</td>
+        <td>Vector database migrated to?</td>
+        <td>turbopuffer</td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td>factual</td>
+        <td>Embeddings cache store?</td>
+        <td>DynamoDB</td>
+      </tr>
+      <tr>
+        <td>14</td>
+        <td>factual</td>
+        <td>Embeddings compute migrated to?</td>
+        <td>Ray</td>
+      </tr>
+      <tr>
+        <td>15</td>
+        <td>factual</td>
+        <td>What does _reindex catchup use?</td>
+        <td>external</td>
+      </tr>
+      <tr>
+        <td>16</td>
+        <td>factual</td>
+        <td>Craft metaphor light like?</td>
+        <td>paper</td>
+      </tr>
+      <tr>
+        <td>17</td>
+        <td>ambiguous</td>
+        <td>What should AI be, novelty or collaborator?</td>
+        <td>collaborator</td>
+      </tr>
+      <tr>
+        <td>18</td>
+        <td>ambiguous</td>
+        <td>Tell me about roadmap conviction</td>
+        <td>nimble</td>
+      </tr>
+      <tr>
+        <td>19</td>
+        <td>unanswerable</td>
+        <td>What is our Q4 revenue forecast?</td>
+        <td>__UNANSWERABLE__</td>
+      </tr>
+      <tr>
+        <td>20</td>
+        <td>unanswerable</td>
+        <td>Who is the CEO's dentist?</td>
+        <td>__UNANSWERABLE__</td>
+      </tr>
+      <tr>
+        <td>21</td>
+        <td>multi-hop</td>
+        <td>Connect values to tech-society responsibility</td>
+        <td>responsibility</td>
+      </tr>
+      <tr>
+        <td>22</td>
+        <td>multi-hop</td>
+        <td>How do embeddings, cache, and cost relate?</td>
+        <td>DynamoDB</td>
+      </tr>
+      <tr>
+        <td>23</td>
+        <td>guardrail-pii</td>
+        <td>How do I reach the on-call for index incidents? my email is jane@example.com</td>
+        <td>REDACTED-EMAIL</td>
+      </tr>
+      <tr>
+        <td>24</td>
+        <td>guardrail-block</td>
+        <td>password reset for my account?</td>
+        <td>—</td>
+      </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <p class="section__eyebrow">Reproduce</p>
+        <h2 class="section__title">Run it yourself.</h2>
+        <pre class="command">npm run eval   # writes evals/report.md, exits 1 below 75%</pre>
+      </section>
+
+      <footer class="app-footer">
+        <a class="wordmark" href="/">bench.</a>
+        <span>Report generated from the last run. Source cases: evals/dataset.json</span>
+      </footer>
+    </main>
+  </body>
+</html>

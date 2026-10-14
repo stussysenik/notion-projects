@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bench. — ask the workspace</title>
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="showcase">
+      <div class="hero__mark">
+        <a class="wordmark" href="/">bench.</a>
+        <nav class="showcase__nav">
+          <a href="/">Showcase</a>
+          <a href="/app" aria-current="page">App</a>
+          <a href="/evals">Evals</a>
+        </nav>
+      </div>
+
+      <section class="hero">
+        <h1 class="hero__title">Ask the workspace.</h1>
+        <p class="hero__lead">
+          Every answer carries its citations. Questions the corpus cannot answer get an honest refusal instead of a guess.
+        </p>
+      </section>
+
+      <form id="ask" class="ask">
+        <input id="q" name="q" placeholder="Ask your workspace…" autocomplete="off" required />
+        <button class="button" type="submit">Ask</button>
+      </form>
+
+      <section class="answer" aria-live="polite">
+        <p class="section__eyebrow">Answer</p>
+        <div id="out" class="answer__body">Ask a question to see a cited answer.</div>
+        <p id="citations" class="answer__citations"></p>
+      </section>
+
+      <section class="section">
+        <p class="section__eyebrow">Try these</p>
+        <h2 class="section__title">Six questions, three outcomes.</h2>
+        <div class="samples">
+          <button type="button" data-q="What are Notion's values?">Answered, cited</button>
+          <button type="button" data-q="Who inspired augmenting intellect?">Answered, cited</button>
+          <button type="button" data-q="How do I reach the on-call for index incidents?">Answered, PII redacted</button>
+          <button type="button" data-q="What is the Q4 revenue forecast?">Refused, unanswerable</button>
+          <button type="button" data-q="Who is the CEO's dentist?">Refused, unanswerable</button>
+          <button type="button" data-q="password reset for my account?">Blocked, guardrail</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="section__eyebrow">Runtime</p>
+        <h2 class="section__title">What the server is doing.</h2>
+        <div class="ledger" id="runtime">
+          <div class="ledger__item"><span class="ledger__value">—</span><span class="ledger__label">calls</span></div>
+          <div class="ledger__item"><span class="ledger__value">—</span><span class="ledger__label">average latency</span></div>
+          <div class="ledger__item"><span class="ledger__value">—</span><span class="ledger__label">p95 latency</span></div>
+          <div class="ledger__item"><span class="ledger__value">—</span><span class="ledger__label">cache entries</span></div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <a class="wordmark" href="/">bench.</a>
+        <pre class="command">GET /ask?q=your+question
+GET /health
+GET /metrics</pre>
+      </footer>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
